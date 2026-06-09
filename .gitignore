@@ -1,0 +1,25 @@
+node_modules/
+dist/
+build/
+.next/
+next-env.d.ts
+.turbo/
+coverage/
+
+# env
+.env
+.env.local
+.env.*.local
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# prisma
+**/generated/
+
+# misc
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,14 @@
+# 모든 텍스트 파일은 저장소에서 LF 로 정규화 (크로스 플랫폼 일관성)
+* text=auto eol=lf
+
+# 바이너리 (정규화 금지)
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary

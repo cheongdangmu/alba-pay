@@ -1,0 +1,35 @@
+// albapay Prisma 스키마
+// 변경 후: pnpm --filter @albapay/backend prisma:generate
+// 마이그레이션: pnpm --filter @albapay/backend prisma:migrate
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  WORKER
+  EMPLOYER
+}
+
+model User {
+  id         String      @id @default(uuid())
+  email      String      @unique
+  name       String
+  role       Role        @default(WORKER)
+  workplaces Workplace[]
+  createdAt  DateTime    @default(now())
+}
+
+model Workplace {
+  id         String   @id @default(uuid())
+  name       String
+  hourlyWage Int
+  owner      User     @relation(fields: [ownerId], references: [id])
+  ownerId    String
+  createdAt  DateTime @default(now())
+}
